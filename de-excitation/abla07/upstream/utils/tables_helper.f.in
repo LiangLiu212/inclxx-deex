@@ -1,0 +1,5 @@
+      subroutine get_abla07_tables_path(path)
+            implicit none
+            character*1000 path
+            path = '@ABLA07_TABLES_DIR@/'
+      end subroutine get_abla07_tables_path

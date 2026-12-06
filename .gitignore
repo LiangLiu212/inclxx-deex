@@ -1,0 +1,4 @@
+# build outputs of this package (top level only: the INCL++ copy in de-excitation/ has a change.log to keep)
+/build/
+/install/
+/*.log

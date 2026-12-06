@@ -1,0 +1,14 @@
+# Source this file (bash/zsh/sh) to use INCLXXDeEx at run time (generated at install time):
+#   . @CMAKE_INSTALL_PREFIX@/bin/thisinclxxdeex.sh
+export INCLXX_DEEX_DIR="@CMAKE_INSTALL_PREFIX@"
+# Root of the de-excitation tables. GENIE's NucleusGenINCL configuration reads its table
+# paths as ${INCLXX_DATA_DIR}/de-excitation/..., the layout installed here.
+export INCLXX_DATA_DIR="${INCLXX_DEEX_DIR}/share"
+case ":${LD_LIBRARY_PATH:-}:" in
+  *":${INCLXX_DEEX_DIR}/lib:"*) ;;
+  *) export LD_LIBRARY_PATH="${INCLXX_DEEX_DIR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" ;;
+esac
+case ":${PATH}:" in
+  *":${INCLXX_DEEX_DIR}/bin:"*) ;;
+  *) export PATH="${INCLXX_DEEX_DIR}/bin:${PATH}" ;;
+esac

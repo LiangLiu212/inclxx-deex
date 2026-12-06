@@ -1,0 +1,40 @@
+#!/bin/sh
+# inclxx-deex-config -- build information for clients of INCLXXDeEx (generated at install time).
+prefix="@CMAKE_INSTALL_PREFIX@"
+
+usage() {
+  cat <<EOF
+Usage: inclxx-deex-config [OPTION]...
+  --prefix          installation prefix
+  --cflags          compiler flags to find the public header (INCLXXDeEx/DeExcitation.hh)
+  --libs            linker flags for libINCLXXDeEx
+  --libdir          directory of libINCLXXDeEx.so
+  --datadir         root of the installed tables: pass it to inclxxdeex::Settings::fromDataDir,
+                    or use it as INCLXX_DATA_DIR for GENIE
+  --models          de-excitation codes compiled in (Fermi break-up is always there)
+  --version         version of this package
+  --inclxx-source   the INCL++ source tree the codes were built from
+  --geant4-prefix   the Geant4 installation the library was built against
+  --geant4-version  its version
+EOF
+}
+
+[ $# -gt 0 ] || { usage; exit 1; }
+out=""
+for arg in "$@"; do
+  case "$arg" in
+    --prefix)         out="$out $prefix" ;;
+    --cflags)         out="$out -I$prefix/include" ;;
+    --libs)           out="$out -L$prefix/lib -lINCLXXDeEx" ;;
+    --libdir)         out="$out $prefix/lib" ;;
+    --datadir)        out="$out $prefix/share" ;;
+    --models)         out="$out @INCLXXDEEX_MODELS_STR@" ;;
+    --version)        out="$out @PROJECT_VERSION@" ;;
+    --inclxx-source)  out="$out @INCLXX_SOURCE_DIR@ (@INCLXXDEEX_SOURCE_ID@)" ;;
+    --geant4-prefix)  out="$out @INCLXXDEEX_GEANT4_PREFIX@" ;;
+    --geant4-version) out="$out @Geant4_VERSION@" ;;
+    --help|-h)        usage; exit 0 ;;
+    *)                echo "inclxx-deex-config: unknown option $arg" >&2; usage >&2; exit 1 ;;
+  esac
+done
+echo $out
